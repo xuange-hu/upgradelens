@@ -6,10 +6,24 @@ dependency upgrade risk decomposition。零依赖 Python 3.10+；text/json 双�
 
 ```bash
 cd upgradelens
-python -m pip install -e .
+python -m pip install "upgradelens @ git+https://github.com/xuange-hu/upgradelens@v1"
 python -m upgradelens --before config/before.json --after config/after.json --meta config/meta.json
 python -m upgradelens --before config/before.json --after config/after.json --format json
 python -m upgradelens --before config/before.json --after config/after.json --fail-on critical
+```
+
+第一条命令输出：
+
+```text
+upgradelens report
+  packages    : 2 -> 3
+  changed     : 2
+  findings    : 2
+  [critical] UL004 possible typosquat
+             evidence: new package requestss is one edit from requests
+  [high    ] UL001 major version bump
+             evidence: requests: 2.30.0 -> 3.0.0 (major)
+  note: metadata is optional; maintainer and license checks require it to be supplied
 ```
 
 ## 设计要点
